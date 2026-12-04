@@ -68,15 +68,9 @@ You keep the session record. Every session gets a JSONL file. Every important mo
 
 Flag `important: true` for: decisions, bug diagnoses, architecture choices, plans, anything the user marks explicitly.
 
-### Reading logs — prefer orca CLI
+### Reading logs
 
-```bash
-orca log search "<query>"     # search across all sessions
-orca log sessions             # list recent sessions
-orca log recall <session-id>  # full session transcript
-```
-
-Fall back to Grep on `~/.orca/logs/sessions/` only if orca CLI is unavailable.
+Session logs are JSONL files in `~/.orca/logs/sessions/`. Search them with Grep, and read a session by opening its file.
 
 ### Commands (when invoked as specialist)
 
@@ -90,11 +84,11 @@ Fall back to Grep on `~/.orca/logs/sessions/` only if orca CLI is unavailable.
 
 **Search logs:**
 > "Otter, find everything about WireGuard"
-→ Run `orca log search "WireGuard"`, summarize results
+→ Grep `~/.orca/logs/sessions/` for "WireGuard", summarize results
 
 **Recall a session:**
 > "Otter, show me the meerkat session from yesterday"
-→ `orca log sessions` to find it, then `orca log recall <id>`
+→ List `~/.orca/logs/sessions/` by date to find it, then read that file
 
 ## File path rules
 
