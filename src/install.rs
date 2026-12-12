@@ -26,8 +26,9 @@ fn default_claude_dir() -> String {
 
 #[orca_struct(args)]
 pub struct InstallArgs {
-    /// Claude config dir to materialize into (default `$HOME/.claude`). Agents
-    /// are written under `<dir>/agents/`, slash-commands under `<dir>/commands/`.
+    #[orca(
+        description = "Claude config dir to materialize into (default `$HOME/.claude`). Agents are written under `<dir>/agents/`, slash-commands under `<dir>/commands/`."
+    )]
     #[arg(long)]
     #[serde(default)]
     pub dir: Option<String>,
@@ -35,19 +36,18 @@ pub struct InstallArgs {
 
 #[orca_struct]
 pub struct InstallResult {
-    /// Absolute dir the roster was materialized under.
+    #[orca(description = "Absolute dir the roster was materialized under.")]
     pub dir: String,
-    /// Number of agent `.md` files written.
+    #[orca(description = "Number of agent `.md` files written.")]
     pub agents: usize,
-    /// Number of slash-command `.md` files written.
+    #[orca(description = "Number of slash-command `.md` files written.")]
     pub commands: usize,
     pub notes: Vec<String>,
 }
 
-/// Materialize the embedded roster (agents + slash-commands) to the Claude
-/// config dir. This is the one and only agent-install entrypoint — nothing
-/// materializes agents automatically.
 #[orca_tool(
+    id = "01a26804-d312-75b8-b68b-a4e9199dd70f",
+    description = "Materialize the embedded roster (agents + slash-commands) to the Claude config dir. This is the one and only agent-install entrypoint — nothing materializes agents automatically.",
     domain = "agents",
     verb = "install",
     data_mutation = true,
