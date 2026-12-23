@@ -15,5 +15,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("agents")
         .version(env!("CARGO_PKG_VERSION"))
         .agents(agents::registration::registration()?)
-        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
+        .serve()
 }
