@@ -12,7 +12,7 @@
 //!
 //! - [`embedded`] / [`commands`] — the compiled-in roster. The `.md` prompts
 //!   under `src/agents/` and `src/commands/` are embedded at build time by
-//!   `build.rs` and surfaced as `AgentDef` / `CommandDef`s.
+//!   `build.rs` and surfaced as `AgentContribution` / `CommandContribution`s.
 //! - [`registration`] — advertises the `domain = "agents"` backend and, on the
 //!   first orca-driven call, pushes the whole roster to core through the seam.
 

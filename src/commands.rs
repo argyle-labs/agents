@@ -7,7 +7,7 @@ use crate::def::CommandContribution;
 
 include!(concat!(env!("OUT_DIR"), "/embedded_commands.rs"));
 
-/// The compiled-in slash commands as `CommandDef`s (frontmatter intact in
+/// The compiled-in slash commands as `CommandContribution`s (frontmatter intact in
 /// `body`, written verbatim). This is the payload the `domain = "agents"`
 /// backend returns for the `commands` op.
 pub fn base_roster_commands() -> Vec<CommandContribution> {

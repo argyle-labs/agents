@@ -28,8 +28,8 @@ path = "src/main.rs"
 [dependencies]
 # The SOLE orca dependency and the only external crate this plugin names. Every
 # surface it needs — the `agents.register` seam (`plugin_toolkit::agents`), the
-# `AgentRegistration` wire struct (`plugin_toolkit::abi`), the `AgentDef` /
-# `CommandDef` registry types (`plugin_toolkit::contract::agents`), `serde_json`,
+# `AgentRegistration` wire struct (`plugin_toolkit::abi`), the `AgentContribution` /
+# `CommandContribution` registry types (`plugin_toolkit::contract::agents`), `serde_json`,
 # and the `serve_tool_plugin!` subprocess boot macro — is reached through it.
 #
 # THIN (out-of-process) profile: `default-features = false` sheds the in-process
@@ -37,7 +37,7 @@ path = "src/main.rs"
 # dispatch surface + the reactor-free `serve.rs` socket loop; `db` is the loop's
 # other gate (`serve` / `serve_macros` are `#[cfg(all(feature = "tools", feature
 # = "db"))]`). No tokio/futures/chrono/serde are named directly.
-plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", version = "0.2.1-rc.21", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
 [dev-dependencies]
 tempfile = "3"

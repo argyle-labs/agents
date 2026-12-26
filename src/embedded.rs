@@ -40,7 +40,7 @@ pub fn with_core_def(def: AgentContribution) -> AgentContribution {
     }
 }
 
-/// The compiled-in base roster as `AgentDef`s (frontmatter intact in `body`,
+/// The compiled-in base roster as `AgentContribution`s (frontmatter intact in `body`,
 /// written verbatim to `~/.claude/agents/<name>.md` by `orca install`). This is
 /// the payload the `domain = "agents"` backend returns for the `agents` op.
 pub fn base_roster_agents() -> Vec<AgentContribution> {

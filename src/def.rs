@@ -2,7 +2,7 @@
 //!
 //! The `agents.register` capability carries each roster kind as a JSON-array
 //! string; orca core parses those arrays back into its own
-//! `agents::registry::{AgentDef, CommandDef}` (see the `agents.register` host
+//! `agents::registry::{AgentContribution, CommandContribution}` (see the `agents.register` host
 //! handler). Those core types live in the daemon-only `agents` crate, which a
 //! thin subprocess plugin does not — and must not — link. So this crate defines
 //! its own serialize-only mirrors with the identical field shape (`name`,
@@ -10,7 +10,7 @@
 
 use plugin_toolkit::serde::Serialize;
 
-/// A subagent contribution — mirrors core's `agents::registry::AgentDef`.
+/// A subagent contribution — mirrors core's `agents::registry::AgentContribution`.
 /// `body` is the full agent `.md` (frontmatter + prompt), written verbatim to
 /// `~/.claude/agents/<name>.md` by `orca install`.
 #[derive(Debug, Clone, Serialize)]
@@ -24,7 +24,7 @@ pub struct AgentContribution {
     pub origin: String,
 }
 
-/// A slash-command contribution — mirrors core's `agents::registry::CommandDef`.
+/// A slash-command contribution — mirrors core's `agents::registry::CommandContribution`.
 /// Materialized to `~/.claude/commands/<name>.md`.
 #[derive(Debug, Clone, Serialize)]
 #[serde(crate = "plugin_toolkit::serde")]
