@@ -15,7 +15,7 @@ use plugin_toolkit::serde::Serialize;
 /// `~/.claude/agents/<name>.md` by `orca install`.
 #[derive(Debug, Clone, Serialize)]
 #[serde(crate = "plugin_toolkit::serde")]
-pub struct AgentDef {
+pub struct AgentContribution {
     /// kebab-case agent name — the file stem and picker id.
     pub name: String,
     /// Full markdown: frontmatter + prompt body, ready to write verbatim.
@@ -28,7 +28,7 @@ pub struct AgentDef {
 /// Materialized to `~/.claude/commands/<name>.md`.
 #[derive(Debug, Clone, Serialize)]
 #[serde(crate = "plugin_toolkit::serde")]
-pub struct CommandDef {
+pub struct CommandContribution {
     /// Command name (invoked as `/<name>`).
     pub name: String,
     /// Full markdown body (frontmatter + prompt), written verbatim.
