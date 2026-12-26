@@ -1,6 +1,7 @@
 [package]
 name = "agents"
 version = "0.1.0"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
 edition = "2024"
 build = "build.rs"
 description = "Canonical base-agent-roster registrant: registers orca's base agents, slash-commands, and hooks via plugin_toolkit::agents against orca core"
@@ -36,7 +37,7 @@ path = "src/main.rs"
 # dispatch surface + the reactor-free `serve.rs` socket loop; `db` is the loop's
 # other gate (`serve` / `serve_macros` are `#[cfg(all(feature = "tools", feature
 # = "db"))]`). No tokio/futures/chrono/serde are named directly.
-plugin-toolkit = { version = ">=0.2.1-rc.47", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { version = "0.2.9-rc.11", registry = "gitea", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
 [dev-dependencies]
 tempfile = "3"

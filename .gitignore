@@ -3,3 +3,4 @@
 # agent-tests (Node)
 tests/node_modules/
 tests/results/
+/.worktrees/

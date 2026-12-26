@@ -5,14 +5,6 @@ name: Agent Tests
 # not in CI.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/agents/**'
-      - 'src/commands/**'
-      - 'src/templates/**'
-      - 'tests/**'
-      - '.github/workflows/agent-tests.yml'
   pull_request:
     branches: [main]
     paths:

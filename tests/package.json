@@ -1,5 +1,6 @@
 {
   "name": "agents-plugin-tests",
+  "license": "LicenseRef-PolyForm-Strict-1.0.0",
   "version": "1.0.0",
   "type": "module",
   "description": "Structural + behavioral tests for the argyle-labs/agents roster (ported from orca).",
