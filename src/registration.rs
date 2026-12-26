@@ -18,7 +18,7 @@ pub const PROVIDER_NAME: &str = "argyle-labs/agents";
 
 /// Serialize the embedded roster into an [`AgentRegistration`]: each field is a
 /// JSON-array string of the matching roster def (see [`crate::def`]), which core
-/// parses back into its own `AgentDef` / `CommandDef`. The base roster
+/// parses back into its own `AgentContribution` / `CommandContribution`. The base roster
 /// contributes agents + slash-commands; hooks, skills, and prompt fragments are
 /// empty (`[]`) for now.
 pub fn registration() -> serde_json::Result<AgentRegistration> {

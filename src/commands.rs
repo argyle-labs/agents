@@ -3,19 +3,19 @@
 //! `domain = "agents"` backend can hand them to `orca install`, which
 //! materializes `~/.claude/commands/<name>.md`.
 
-use crate::def::CommandDef;
+use crate::def::CommandContribution;
 
 include!(concat!(env!("OUT_DIR"), "/embedded_commands.rs"));
 
-/// The compiled-in slash commands as `CommandDef`s (frontmatter intact in
+/// The compiled-in slash commands as `CommandContribution`s (frontmatter intact in
 /// `body`, written verbatim). This is the payload the `domain = "agents"`
 /// backend returns for the `commands` op.
-pub fn base_roster_commands() -> Vec<CommandDef> {
+pub fn base_roster_commands() -> Vec<CommandContribution> {
     embedded_command_names()
         .iter()
         .filter_map(|name| {
             let body = embedded_command(name)?;
-            Some(CommandDef {
+            Some(CommandContribution {
                 name: name.to_string(),
                 body: body.to_string(),
                 origin: "embedded".to_string(),

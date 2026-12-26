@@ -9,7 +9,7 @@
 // Generated at build time by build.rs — embeds agent .md files into the binary.
 include!(concat!(env!("OUT_DIR"), "/embedded_agents.rs"));
 
-use crate::def::AgentDef;
+use crate::def::AgentContribution;
 use std::path::Path;
 
 pub const CORE_SECTION: &str = include_str!("templates/core.md");
@@ -33,22 +33,22 @@ pub fn with_core(body: &str) -> String {
     format!("{core}\n\n{}\n", body.trim())
 }
 
-pub fn with_core_def(def: AgentDef) -> AgentDef {
-    AgentDef {
+pub fn with_core_def(def: AgentContribution) -> AgentContribution {
+    AgentContribution {
         body: with_core(&def.body),
         ..def
     }
 }
 
-/// The compiled-in base roster as `AgentDef`s (frontmatter intact in `body`,
+/// The compiled-in base roster as `AgentContribution`s (frontmatter intact in `body`,
 /// written verbatim to `~/.claude/agents/<name>.md` by `orca install`). This is
 /// the payload the `domain = "agents"` backend returns for the `agents` op.
-pub fn base_roster_agents() -> Vec<AgentDef> {
+pub fn base_roster_agents() -> Vec<AgentContribution> {
     embedded_agent_names()
         .iter()
         .filter_map(|name| {
             let raw = embedded_agent(name)?;
-            Some(AgentDef {
+            Some(AgentContribution {
                 name: name.to_string(),
                 body: with_core(raw),
                 origin: "embedded".to_string(),
@@ -174,7 +174,7 @@ mod tests {
 
     #[test]
     fn third_party_agent_gets_core_section_once() {
-        let def = AgentDef {
+        let def = AgentContribution {
             name: "ext".to_string(),
             body: "---\nname: ext\ndescription: x\n---\nDo things.".to_string(),
             origin: "other/plugin".to_string(),
