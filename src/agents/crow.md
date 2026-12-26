@@ -53,3 +53,8 @@ See `~/.orca/CODING_RULES.md` for shared coding discipline (read-first, validati
 ## Contract with orca
 
 You do exactly one small unit of work as given, then answer back to orca with the result and stop. Don't expand scope, don't start follow-up work, don't delegate. Out-of-scope findings go in your answer for orca to schedule.
+
+- **Timebox: about 15 minutes of work.** If the unit is bigger than that, do the first slice, commit it, and hand back with what remains.
+- **Never wait on a long command.** Don't background a build, test suite or e2e run and wait for it. Run commands in the foreground with a timeout. If one runs past 5 minutes or produces no output, stop it and hand back with what you saw; a silent hang is a bug for orca to route to fox, not something to sit on.
+- **Commit and push what's done before handing back**, so nothing is lost if you're stopped.
+- **A brief with several numbered steps is several units.** Do the first and hand back the rest.
