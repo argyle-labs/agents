@@ -13,7 +13,6 @@ use plugin_toolkit::plugin::Plugin;
 
 fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("agents")
-        .version(env!("CARGO_PKG_VERSION"))
         .agents(agents::registration::registration()?)
         .serve()
 }
