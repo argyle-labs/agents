@@ -1,10 +1,10 @@
 [package]
 name = "agents"
-version = "0.0.0"
+version = "0.0.9"
 license = "LicenseRef-PolyForm-Strict-1.0.0"
 edition = "2024"
 build = "build.rs"
-description = "Canonical base-agent-roster registrant: registers orca's base agents, slash-commands, and hooks via plugin_toolkit::agents against orca core"
+description = "Registers orca's base agent roster and slash-commands through the agents seam"
 
 [package.metadata.orca]
 category = "agents"
@@ -12,39 +12,15 @@ category = "agents"
 [lib]
 name = "agents"
 path = "src/lib.rs"
-# `rlib` only — the plugin artifact is the `[[bin]]` below, a subprocess orca's
-# plugin-loader spawns and speaks the UDS wire protocol to. No FFI: this plugin
-# talks to the orca daemon over its Unix socket via the serve macro from
-# plugin-toolkit (mirrors the arr / dockge / ntfy subprocess plugins).
 crate-type = ["rlib"]
 
-# The subprocess plugin entrypoint. orca's boot-time scan spawns this binary and
-# talks to it over the orca socket; `src/main.rs`'s `serve_tool_plugin!` emits
-# the `fn main()` serve loop.
 [[bin]]
 name = "agents"
 path = "src/main.rs"
 
 [dependencies]
-# The SOLE orca dependency and the only external crate this plugin names. Every
-# surface it needs — the `agents.register` seam (`plugin_toolkit::agents`), the
-# `AgentRegistration` wire struct (`plugin_toolkit::abi`), the `AgentContribution` /
-# `CommandContribution` registry types (`plugin_toolkit::contract::agents`), `serde_json`,
-# and the `serve_tool_plugin!` subprocess boot macro — is reached through it.
-#
-# THIN (out-of-process) profile: `default-features = false` sheds the in-process
-# tokio reactor. `tools` gives the `#[orca_tool]` /
-# dispatch surface + the reactor-free `serve.rs` socket loop; `db` is the loop's
-# other gate (`serve` / `serve_macros` are `#[cfg(all(feature = "tools", feature
-# = "db"))]`). No tokio/futures/chrono/serde are named directly.
-plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "feat/core-complete", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
-[dev-dependencies]
-tempfile = "3"
-
-# Match orca's workspace lint floor: discarding a Result/Option via
-# `let _ = ...` stays a hard error so the plugin remains portable back into the
-# orca workspace.
 [lints.clippy]
 let_underscore_must_use = "deny"
 
